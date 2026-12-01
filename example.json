@@ -1,0 +1,65 @@
+{
+  "request": {
+    "required_replicas": 2,
+    "expected_generation": 7,
+    "shards": [
+      {
+        "id": "a",
+        "replicas": [
+          {
+            "id": "1",
+            "generation": 7,
+            "snapshot": "x"
+          },
+          {
+            "id": "2",
+            "generation": 7,
+            "snapshot": "x"
+          },
+          {
+            "id": "3",
+            "generation": 6,
+            "snapshot": "z"
+          },
+          {
+            "id": "4",
+            "generation": 7,
+            "snapshot": "y"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "replicas": []
+      }
+    ]
+  },
+  "result": {
+    "ready": false,
+    "shards": [
+      {
+        "id": "a",
+        "status": "quorum",
+        "agreed_snapshot": "x",
+        "in_sync": [
+          "1",
+          "2"
+        ],
+        "conflicting": [
+          "4"
+        ],
+        "other_generation": [
+          "3"
+        ]
+      },
+      {
+        "id": "b",
+        "status": "insufficient",
+        "agreed_snapshot": null,
+        "in_sync": [],
+        "conflicting": [],
+        "other_generation": []
+      }
+    ]
+  }
+}
